@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsk — Gestor de campañas y enlaces UTM para MailPro</title>
+  <meta name="description" content="Organiza campañas de anuncios, genera enlaces UTM rastreables y calcula tu CPL y ROI antes de lanzar tráfico a MailPro.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <span>Adsk</span>
+    </div>
+    <p class="header-note">Planificador de campañas y UTMs conectado a <code>mailpro-backend</code></p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Nueva campaña</h1>
+      <p class="lead">Genera un enlace con parámetros UTM listo para pegar en Meta, Google o TikTok Ads y enviarlo a tu <code>/landing</code>.</p>
+      <form id="campaign-form" class="grid-form">
+        <div class="field">
+          <label for="camp-name">Nombre de campaña</label>
+          <input id="camp-name" type="text" placeholder="Ej. Lanzamiento Q1" required>
+        </div>
+        <div class="field">
+          <label for="camp-platform">Plataforma</label>
+          <select id="camp-platform">
+            <option value="meta_ads">Meta Ads</option>
+            <option value="google_ads">Google Ads</option>
+            <option value="tiktok_ads">TikTok Ads</option>
+            <option value="newsletter">Newsletter / Email</option>
+            <option value="organico">Orgánico / Social</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="camp-base-url">URL base de MailPro</label>
+          <input id="camp-base-url" type="url" value="http://localhost:8080/landing" required>
+        </div>
+        <div class="field">
+          <label for="camp-offer">Slug de oferta</label>
+          <input id="camp-offer" type="text" value="oferta1" placeholder="oferta1">
+        </div>
+        <div class="field">
+          <label for="camp-budget">Presupuesto (€ / $)</label>
+          <input id="camp-budget" type="number" min="0" step="0.01" value="100">
+        </div>
+        <div class="field">
+          <label for="camp-cpc">CPC estimado</label>
+          <input id="camp-cpc" type="number" min="0.01" step="0.01" value="0.45">
+        </div>
+        <div class="field">
+          <label for="camp-conv">Conversión a lead (%)</label>
+          <input id="camp-conv" type="number" min="0.1" max="100" step="0.1" value="25">
+        </div>
+        <div class="field actions-field">
+          <button id="save-campaign-btn" type="submit" class="btn btn-primary">Guardar campaña</button>
+        </div>
+      </form>
+
+      <div class="preview-box">
+        <div>
+          <span class="preview-label">Enlace UTM generado</span>
+          <code id="utm-preview" class="utm-code">—</code>
+        </div>
+        <button id="copy-utm-btn" type="button" class="btn btn-secondary btn-sm">Copiar</button>
+      </div>
+      <div id="projection-row" class="projection-row"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Campañas guardadas</h2>
+        <div class="head-actions">
+          <button id="export-btn" type="button" class="btn btn-secondary btn-sm">Exportar CSV</button>
+          <button id="clear-btn" type="button" class="btn btn-ghost btn-sm">Limpiar todo</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Campaña</th>
+              <th>Plataforma</th>
+              <th>Presupuesto</th>
+              <th>Leads est.</th>
+              <th>CPL est.</th>
+              <th>Enlace UTM</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="campaigns-tbody">
+            <tr><td colspan="7" class="empty">Todavía no has guardado ninguna campaña.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
